@@ -1,12 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
+import { AlertCircle, Loader2, Search, X } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useFetch } from "@/hooks/useFetch";
 import { filterJobs, getAllJobs, searchForJob } from "@/services/jobs";
 import { JobsResponse } from "@/types/jobs";
-import { AlertCircle, Loader2, Search, X } from "lucide-react";
+
 import SearchResults from "./SearchResults";
 import EmptySearchResults from "./EmptySearchResults";
 import JobFilter from "./JobFilter";
@@ -29,7 +31,7 @@ export function JobSearchPanel() {
         return filterJobs(filter);
       }
 
-      if (searchQuery) {
+      if (searchQuery.trim()) {
         return searchForJob(searchQuery.trim());
       }
 
@@ -39,15 +41,15 @@ export function JobSearchPanel() {
 
   const jobs = data?.jobs ?? [];
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setFilter("");
     setHasSearched(true);
-    setSearchQuery(inputValue);
+    setSearchQuery(inputValue.trim());
   };
 
   const handleFilterChange = (value: string) => {
-    setFilter(value);
+    setFilter((current) => (current === value ? "" : value));
     setHasSearched(true);
   };
 
@@ -66,129 +68,54 @@ export function JobSearchPanel() {
         : null;
 
   return (
-    <div className="w-full space-y-8">
-      <form onSubmit={handleSubmit} className="w-full space-y-4">
-        <div
-          className="
-            group relative flex items-center
-            rounded-2xl
-            border border-slate-200
-            bg-white
-            p-1.5
-            shadow-sm
-            shadow-slate-200/60
-            transition-all duration-300
-            focus-within:border-[#1E3A8A]
-            focus-within:ring-4
-            focus-within:ring-blue-500/10
-            dark:border-slate-800
-            dark:bg-slate-900
-            dark:shadow-none
-          "
-        >
-          <div className="pointer-events-none flex h-12 w-12 shrink-0 items-center justify-center">
-            <Search className="h-5 w-5 text-slate-400 transition-colors group-focus-within:text-[#1E3A8A]" />
+    <div className="w-full space-y-7">
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="group flex min-h-14 flex-1 items-center rounded-2xl border border-slate-200/80 bg-white px-4 transition-all focus-within:border-violet-400 focus-within:ring-4 focus-within:ring-violet-500/10 dark:border-slate-800 dark:bg-slate-900/80 dark:focus-within:border-violet-400/60">
+            <Search className="mr-3 size-5 shrink-0 text-slate-400 transition-colors group-focus-within:text-violet-600 dark:group-focus-within:text-violet-300" />
+
+            <Input
+              type="text"
+              value={inputValue}
+              onChange={(event) => setInputValue(event.target.value)}
+              placeholder="Job title, skill, or location"
+              aria-label="Search jobs by title, skill, or location"
+              className="h-12 border-0 bg-transparent px-0 text-sm shadow-none placeholder:text-slate-400 focus-visible:ring-0 dark:text-slate-100"
+            />
+
+            {inputValue && (
+              <button
+                type="button"
+                onClick={handleClear}
+                aria-label="Clear search"
+                className="ml-2 flex size-8 shrink-0 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+              >
+                <X className="size-4" />
+              </button>
+            )}
           </div>
-
-          <Input
-            type="text"
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            placeholder="Search jobs, skills, or locations..."
-            className="
-              h-12
-              flex-1
-              border-none
-              bg-transparent
-              px-1
-              text-base
-              text-slate-900
-              shadow-none
-              outline-none
-              placeholder:text-slate-400
-              focus-visible:ring-0
-              dark:text-slate-100
-            "
-          />
-
-          {inputValue && (
-            <button
-              type="button"
-              onClick={handleClear}
-              className="
-                mr-2
-                flex h-8 w-8
-                items-center justify-center
-                rounded-lg
-                text-slate-400
-                transition-all
-                hover:bg-slate-100
-                hover:text-slate-700
-                dark:hover:bg-slate-800
-                dark:hover:text-slate-200
-              "
-              aria-label="Clear search input"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          )}
 
           <Button
             type="submit"
             disabled={loading}
-            className="
-              h-11
-              rounded-xl
-              bg-[#1E3A8A]
-              px-6
-              text-sm
-              font-semibold
-              text-white
-              shadow-md
-              shadow-blue-900/10
-              transition-all
-              duration-200
-              hover:bg-[#172554]
-              active:scale-[0.98]
-              disabled:opacity-70
-            "
+            className="h-14 rounded-2xl bg-violet-700 px-7 text-sm font-semibold text-white shadow-lg shadow-violet-950/15 transition hover:bg-violet-800 active:scale-[0.98] dark:bg-violet-500 dark:text-slate-950 dark:hover:bg-violet-400"
           >
             {loading ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="mr-2 size-4 animate-spin" />
             ) : (
-              <>
-                <Search className="mr-2 h-4 w-4" />
-                Search
-              </>
+              <Search className="mr-2 size-4" />
             )}
+            Search jobs
           </Button>
         </div>
 
-        <div>
-          <JobFilter filter={filter} onFilterChange={handleFilterChange} />
-        </div>
+        <JobFilter filter={filter} onFilterChange={handleFilterChange} />
       </form>
 
-      <div className="w-full">
+      <div className="border-t border-slate-200/70 pt-6 dark:border-slate-800">
         {errorMessage && (
-          <div
-            className="
-              flex items-center gap-3
-              rounded-2xl
-              border border-red-200
-              bg-red-50
-              px-4 py-3
-              text-red-700
-              shadow-xs
-              dark:border-red-900/50
-              dark:bg-red-950/30
-              dark:text-red-400
-            "
-          >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-100 dark:bg-red-900/40">
-              <AlertCircle className="h-4 w-4 text-red-500" />
-            </div>
-
+          <div className="flex items-start gap-3 rounded-2xl border border-red-200/80 bg-red-50/80 px-4 py-3 text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400">
+            <AlertCircle className="mt-0.5 size-4 shrink-0" />
             <p className="text-sm font-medium">{errorMessage}</p>
           </div>
         )}
@@ -198,7 +125,7 @@ export function JobSearchPanel() {
         )}
 
         {loading && (
-          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {Array.from({ length: 6 }).map((_, index) => (
               <CardSkeleton key={index} />
             ))}
@@ -206,7 +133,7 @@ export function JobSearchPanel() {
         )}
 
         {!loading && jobs.length > 0 && (
-          <div className="mt-6">
+          <div className="mt-2">
             <SearchResults loading={loading} jobs={jobs} />
           </div>
         )}

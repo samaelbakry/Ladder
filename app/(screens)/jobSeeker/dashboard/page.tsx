@@ -7,12 +7,18 @@ import UserApplicationsList from "@/components/dashboard/JobSeeker/UserApplicati
 
 export default function Dashboard() {
   return (
-    <main className="min-h-screen bg-slate-50/50 pb-16 pt-6">
-      <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8 mt-4">
+    <main className="relative isolate min-h-screen overflow-clip bg-[#faf9ff] text-slate-900 selection:bg-violet-500/20 selection:text-violet-950 dark:bg-[#0b0915] dark:text-slate-100 dark:selection:text-violet-100">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <div className="absolute -left-40 top-52 size-90 rounded-full bg-fuchsia-200/30 blur-[110px] dark:bg-fuchsia-500/5" />
+      </div>
+      <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8 my-10">
         <DashboardHeader />
 
-        <JobSeekerProfileOptimization/>
-        <CertificatesCompleteCard/>
+        <JobSeekerProfileOptimization />
+        <CertificatesCompleteCard />
         <section className="space-y-8">
           <DashboardStats />
 

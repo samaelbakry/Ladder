@@ -11,7 +11,6 @@ export default function ScreensLayout({
   return (
     <div className="relative isolate flex min-h-screen flex-col overflow-clip bg-[#fafbff] text-slate-900 selection:bg-indigo-500/20 selection:text-indigo-950 dark:bg-[#080b14] dark:text-slate-100 dark:selection:text-indigo-100">
       <Navbar />
-
       <main className="relative flex flex-1 flex-col">
         <PageTransition>{children}</PageTransition>
       </main>
