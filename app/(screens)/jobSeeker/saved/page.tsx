@@ -26,7 +26,7 @@ export default function SavedJobs() {
   const total = savedJobs?.length ?? 0;
 
   return (
-    <main className="relative isolate mx-auto mt-5 min-h-screen max-w-8xl space-y-2 bg-[#faf9ff] dark:bg-[#0b0915]">
+    <main className="relative isolate mx-auto min-h-screen max-w-8xl space-y-2 bg-[#faf9ff] dark:bg-[#0b0915]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
@@ -34,7 +34,7 @@ export default function SavedJobs() {
         <div className="absolute -left-40 top-52 size-90 rounded-full bg-fuchsia-200/30 blur-[110px] dark:bg-fuchsia-500/5" />
       </div>
       <section className="relative overflow-hidden py-10">
-        <div className="relative mx-auto max-w-7xl space-y-8 px-4 sm:px-6">
+        <div className="relative mx-auto max-w-7xl space-y-8 px-4 ">
           <div className="flex flex-col gap-6 border-b border-slate-200/80 pb-7 dark:border-slate-800 md:flex-row md:items-end md:justify-between">
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2 rounded-full border border-violet-200/70 bg-violet-50 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-violet-700 dark:border-violet-800/50 dark:bg-violet-950/40 dark:text-violet-300">

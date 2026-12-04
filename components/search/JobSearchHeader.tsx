@@ -4,7 +4,7 @@ import { JobSearchPanel } from "./JobSearchPanel";
 
 export function JobSearchHeader() {
   return (
-    <section className="isolate overflow-hidden pt-10 sm:pt-14 lg:pt-16">
+    <section className="isolate overflow-hidden py-1">
       <div className="relative mx-auto max-w-7xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <Badge className="gap-2 rounded-full border border-violet-200/70 bg-white/80 px-3 py-1.5 text-xs font-semibold text-violet-700 shadow-sm hover:bg-white dark:border-violet-400/20 dark:bg-slate-900/80 dark:text-violet-300 dark:hover:bg-slate-900">

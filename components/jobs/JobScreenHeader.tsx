@@ -3,7 +3,7 @@ import { BriefcaseBusiness, Sparkles } from "lucide-react";
 
 export default function JobScreenHeader() {
   return (
-    <section className="relative isolate overflow-hidden py-6 sm:py-10">
+    <section className="relative isolate overflow-hidden py-1">
       <div className="relative mx-auto max-w-7xl space-y-8">
         <div className="flex flex-col gap-6 border-b border-violet-100/80 pb-7 dark:border-violet-900/30 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl space-y-4">

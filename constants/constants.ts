@@ -81,19 +81,19 @@ export const navLinks = {
 // landing page 
 export const heroContent = {
   job_seeker: {
-    title: "Organize Every Job Application.",
-    highlight: "Land Your Next Role Faster.",
+    title: "Stop Chasing. Start Tracking.",
+    highlight: "Your Dream Job Is Closer Than You Think.",
     description:
-      "Keep every application, interview, recruiter contact, and follow-up organized in one dashboard.",
-    button: "Go to Dashboard",
+      "Every application, interview, and follow-up in one sleek dashboard. No more spreadsheets, no more missed replies, just a clear path to your next offer.",
+    button: "Jump Into My Dashboard",
     href: "/jobSeeker/dashboard",
   },
   employer: {
-    title: "Hire Smarter.",
-    highlight: "Manage Every Candidate Easily.",
+    title: "Find the One.",
+    highlight: "Hire Without the Hassle.",
     description:
-      "Post jobs, review applicants, and track the hiring process from one place.",
-    button: "Employer Dashboard",
+      "Post roles, sort through applicants, and move great candidates forward, all from one powerful hub. Less juggling, more hiring.",
+    button: "Enter Hiring Hub",
     href: "/employer/dashboard",
   },
 };

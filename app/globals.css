@@ -212,23 +212,23 @@
 
 :root {
   --scrollbar-track: #f5f3ff;
-  --scrollbar-thumb-start: #a78bfa;
-  --scrollbar-thumb-end: #7c3aed;
-  --scrollbar-thumb-hover-start: #8b5cf6;
-  --scrollbar-thumb-hover-end: #6d28d9;
+  --scrollbar-thumb-start: #ddd6fe;
+  --scrollbar-thumb-end: #c4b5fd;
+  --scrollbar-thumb-hover-start: #c4b5fd;
+  --scrollbar-thumb-hover-end: #a5b4fc;
 }
 
 .dark {
-  --scrollbar-track: #171323;
-  --scrollbar-thumb-start: #8b5cf6;
-  --scrollbar-thumb-end: #6d28d9;
-  --scrollbar-thumb-hover-start: #a78bfa;
-  --scrollbar-thumb-hover-end: #8b5cf6;
+  --scrollbar-track: #151124;
+  --scrollbar-thumb-start: #39304f;
+  --scrollbar-thumb-end: #4c426a;
+  --scrollbar-thumb-hover-start: #51456f;
+  --scrollbar-thumb-hover-end: #625580;
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
