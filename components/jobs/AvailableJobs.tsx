@@ -42,7 +42,7 @@ export default function AvailableJobs() {
         </div>
 
         {total > 0 && (
-          <span className="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 shadow-xs dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+          <span className="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700  dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             {total} {total === 1 ? "position" : "positions"}
           </span>

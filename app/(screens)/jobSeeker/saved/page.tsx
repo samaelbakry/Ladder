@@ -47,7 +47,7 @@ export default function SavedJobs() {
                   <BriefcaseBusiness className="h-5 w-5" />
                 </div>
 
-                <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50 sm:text-5xl">
+                <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-5xl">
                   Your saved{" "}
                   <span className=" bg-linear-to-r from-violet-700 via-fuchsia-600 to-indigo-500 bg-clip-text pb-2 text-transparent dark:from-violet-300 dark:via-fuchsia-300 dark:to-indigo-300">
                     opportunities

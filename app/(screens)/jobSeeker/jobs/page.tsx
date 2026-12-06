@@ -1,3 +1,4 @@
+import AvailableJobs from "@/components/jobs/AvailableJobs";
 import JobScreenHeader from "@/components/jobs/JobScreenHeader";
 
 export default function Jobs() {
@@ -11,6 +12,11 @@ export default function Jobs() {
       </div>
       <div className="container px-4 pb-20 pt-8 sm:px-6 sm:pt-10 lg:px-8">
         <JobScreenHeader />
+      </div>
+      <div className="relative mx-auto max-w-7xl space-y-8">
+        <div>
+          <AvailableJobs />
+        </div>
       </div>
     </main>
   );

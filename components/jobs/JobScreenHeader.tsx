@@ -48,9 +48,6 @@ export default function JobScreenHeader() {
           </div>
         </div>
 
-        <div>
-          <AvailableJobs />
-        </div>
       </div>
     </section>
   );

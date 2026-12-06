@@ -41,8 +41,8 @@ export default function ProfileCompletionCard() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute -right-20 -top-24 size-72 rounded-full bg-violet-300/20 blur-3xl dark:bg-violet-500/[0.08]" />
-        <div className="absolute -bottom-24 -left-20 size-72 rounded-full bg-fuchsia-200/20 blur-3xl dark:bg-fuchsia-500/[0.06]" />
+        <div className="absolute -right-20 -top-24 size-72 rounded-full bg-violet-300/20 blur-3xl dark:bg-violet-500/8" />
+        <div className="absolute -bottom-24 -left-20 size-72 rounded-full bg-fuchsia-200/20 blur-3xl dark:bg-fuchsia-500/6" />
       </div>
 
       <div className="relative z-10 space-y-6">
@@ -89,7 +89,7 @@ export default function ProfileCompletionCard() {
             className="h-3 w-full overflow-hidden rounded-full bg-violet-100/70 p-0.5 dark:bg-violet-950/50"
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-500 to-indigo-500 transition-[width] duration-700 ease-out dark:from-violet-400 dark:via-fuchsia-400 dark:to-indigo-400"
+              className="h-full rounded-full bg-linear-to-r from-violet-600 via-fuchsia-500 to-indigo-500 transition-[width] duration-700 ease-out dark:from-violet-400 dark:via-fuchsia-400 dark:to-indigo-400"
               style={{ width: `${progress}%` }}
             />
           </div>

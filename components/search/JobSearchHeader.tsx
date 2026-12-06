@@ -1,6 +1,5 @@
 import { Badge } from "@/components/ui/badge";
 import { BriefcaseBusiness, Sparkles } from "lucide-react";
-import { JobSearchPanel } from "./JobSearchPanel";
 
 export function JobSearchHeader() {
   return (
@@ -54,9 +53,7 @@ export function JobSearchHeader() {
           </div>
         </div>
 
-        <div className="mt-10 rounded-[28px] border border-white/80 bg-white/80 p-3 shadow-[0_24px_80px_-40px_rgba(91,33,182,0.3)] backdrop-blur-xl sm:p-5 dark:border-white/10 dark:bg-slate-950/70 dark:shadow-black/20">
-          <JobSearchPanel />
-        </div>
+       
       </div>
     </section>
   );
